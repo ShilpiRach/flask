@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Home{% endblock %}
+{% block content %}
+    <h1>Flask is running</h1>
+    <p>Framework-compatibility fixture for App Service Builder. Each route below is exercised by <code>scripts/verify.ps1</code>.</p>
+    <ul>
+      <li><a href="{{ url_for('dynamic') }}">/dynamic</a> — server-rendered request-time data</li>
+      {% for slug in products %}<li><a href="{{ url_for('product', slug=slug) }}">/products/{{ slug }}</a> — dynamic route</li>
+      {% endfor %}<li><a href="/products/unknown">/products/unknown</a> — custom 404 page</li>
+      <li><a href="{{ url_for('legacy') }}">/legacy</a> — redirect to /</li>
+      <li><a href="{{ url_for('middleware_check') }}">/middleware-check</a> — <code>after_request</code> header</li>
+      <li><a href="{{ url_for('form') }}">/form</a> — Flask-WTF form with CSRF protection</li>
+      <li><a href="{{ url_for('streaming') }}">/streaming</a> — streamed HTML page</li>
+      <li><a href="{{ url_for('api_stream') }}">/api/stream</a> — chunked text stream</li>
+      <li><a href="{{ url_for('api_events') }}">/api/events</a> — server-sent events</li>
+      <li><a href="{{ url_for('whoami') }}">/api/whoami</a> — host and scheme seen by Flask</li>
+      <li><a href="{{ url_for('health') }}">/api/health</a> and <a href="{{ url_for('api_version') }}">/api/version</a></li>
+      <li><a href="{{ url_for('static', filename='sample.txt') }}">/static/sample.txt</a> — static file</li>
+    </ul>
+{% endblock %}

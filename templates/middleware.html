@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block title %}Middleware check{% endblock %}
+{% block content %}
+    <h1>after_request hook check</h1>
+    <p>This response carries the <code>x-builder-apps-proxy: active</code> header added by an <code>after_request</code> hook.</p>
+{% endblock %}

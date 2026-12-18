@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Form{% endblock %}
+{% block content %}
+    <h1>Submit data to the server</h1>
+    {% if submitted %}<p id="result" role="status">Form submitted: {{ submitted }}</p>{% endif %}
+    {% if form.errors %}<p id="errors" role="alert">{{ form.errors }}</p>{% endif %}
+    <form method="post" action="{{ url_for('form') }}">
+      {{ form.csrf_token }}
+      {{ form.name.label }} {{ form.name(maxlength=80) }}
+      <button type="submit">Submit</button>
+    </form>
+{% endblock %}
